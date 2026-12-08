@@ -2,7 +2,7 @@
 Tags: bricks, dynamic-content, login, admin, comments
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Site Toolkit for Bricks is a modular set of tools for building and maintaining c
 * Disable native comments, pingbacks and the WordPress comment-management interface.
 * Separate confirmation-based bulk actions to permanently delete spam or all comments.
 * Limit how many post revisions WordPress keeps.
+* Optionally send X-Content-Type-Options and Referrer-Policy on WordPress-generated frontend responses. Server-level configuration is needed for static assets and full-page caches.
 
 Features can be switched on or off independently. No separate ACF plugin is required.
 
@@ -66,6 +67,9 @@ This edition gets updates exclusively from the public GitHub repository https://
 The Release ZIP must contain exactly one root directory called `site-toolkit-for-bricks`, with the main plugin file inside it. Don't attach the auto-generated GitHub source ZIP to updates. The updater intentionally refuses a release without the correctly named installable ZIP.
 
 == Changelog ==
+
+= 1.4.4 =
+* Added an opt-in module for basic security headers on WordPress-generated frontend responses. HSTS and CSP remain outside the module.
 
 = 1.4.3 =
 * Fixed oversized EW sidebar menu icon appearing outside Site Toolkit pages.
