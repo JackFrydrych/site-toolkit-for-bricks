@@ -78,7 +78,7 @@ final class BST_Admin {
         }
         check_admin_referer( 'bst_save_settings', 'bst_nonce' );
         $tab = sanitize_key( wp_unslash( $_POST['bst_tab'] ?? '' ) );
-        if ( ! in_array( $tab, array( 'data', 'login', 'menu', 'comments', 'revisions', 'media' ), true ) ) {
+        if ( ! in_array( $tab, array( 'data', 'login', 'menu', 'comments', 'revisions', 'media', 'headers' ), true ) ) {
             wp_die( 'Neplatná sekce.', '', array( 'response' => 400 ) );
         }
         $raw = isset( $_POST['bst'] ) && is_array( $_POST['bst'] ) ? $_POST['bst'] : array();
@@ -137,6 +137,7 @@ final class BST_Admin {
             'comments'  => array( 'label' => 'Komentáře', 'icon' => 'admin-comments' ),
             'revisions' => array( 'label' => 'Revize', 'icon' => 'backup' ),
             'media' => array( 'label' => 'Media Optimizer', 'icon' => 'format-image' ),
+            'headers' => array( 'label' => 'Bezpečnostní hlavičky', 'icon' => 'shield' ),
         );
     }
 
@@ -203,6 +204,7 @@ final class BST_Admin {
                     case 'comments': self::section_comments(); break;
                     case 'revisions': self::section_revisions( $settings ); break;
                     case 'media': self::section_media( $settings ); break;
+                    case 'headers': self::section_headers(); break;
                 }
                 ?>
                 <div class="bst-savebar"><span><span class="dashicons dashicons-saved"></span> Změny se projeví po uložení.</span><?php submit_button( 'Uložit nastavení', 'primary bst-submit', 'submit', false ); ?></div>
@@ -223,6 +225,7 @@ final class BST_Admin {
             'comments'  => 'Vypněte komentáře na celém webu. Uložené komentáře můžete samostatně trvale smazat.',
             'revisions' => 'Určete maximální počet uchovávaných revizí obsahu.',
             'media' => 'Optimalizace nových fotografií, WebP a přejmenování.',
+            'headers' => 'Doplňte základní ochranné hlavičky k odpovědím WordPressu.',
         );
         return $texts[ $tab ];
     }
@@ -380,6 +383,16 @@ final class BST_Admin {
             <div class="bst-purge-item bst-purge-danger"><strong>Všechny komentáře</strong><p>Nalezeno: <b><?php echo esc_html( number_format_i18n( $all ) ); ?></b>. Včetně schválených, čekajících, spamu, koše, pingbacků a hodnocení WooCommerce.</p><button type="button" class="button bst-purge" data-bst-purge="all" <?php disabled( 0 === $all ); ?>>Nenávratně smazat vše</button></div>
           </div>
           <p class="bst-purge-status" role="status" aria-live="polite"></p>
+        </section>
+        <?php
+    }
+
+    private static function section_headers() {
+        ?>
+        <section class="bst-card">
+          <div class="bst-card-title"><h3>Základní bezpečnostní hlavičky</h3><p>Po zapnutí se k odpovědím generovaným WordPressem přidají následující hlavičky:</p></div>
+          <p><code>X-Content-Type-Options: nosniff</code><br><code>Referrer-Policy: strict-origin-when-cross-origin</code></p>
+          <div class="bst-alert"><span class="dashicons dashicons-info"></span><p>Statické soubory, odpovědi serveru mimo WordPress a stránky vydané přímo z cache nemusí tyto hlavičky obsahovat. Pro pokrytí celého webu je nastavte také na serveru. HSTS ani Content-Security-Policy tento modul nenastavuje.</p></div>
         </section>
         <?php
     }
