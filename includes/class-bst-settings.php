@@ -16,6 +16,7 @@ final class BST_Settings {
                 'comments'  => false,
                 'revisions' => false,
                 'media' => false,
+                'headers' => false,
             ),
             'data' => array(
                 'logo'    => 0,
@@ -113,6 +114,9 @@ final class BST_Settings {
                 break;
             case 'comments':
                 // Only the enable switch is needed. No existing comments are removed.
+                break;
+            case 'headers':
+                // Only the enable switch is needed. HSTS is intentionally excluded.
                 break;
         }
         return $settings;
