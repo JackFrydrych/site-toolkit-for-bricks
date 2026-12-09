@@ -40,6 +40,10 @@ final class BST_Settings {
             ),
             'menu_hidden'    => array(),
             'revisions_limit' => 10,
+            'headers' => array(
+                'frame_protection' => false,
+                'permissions_policy' => false,
+            ),
             'media' => array('max_edge'=>1920,'max_short_edge'=>1080,'quality'=>85,'webp'=>true,'png_policy'=>'opaque','rename_mode'=>'camera','filename_prefix'=>'foto'),
         );
     }
@@ -116,7 +120,11 @@ final class BST_Settings {
                 // Only the enable switch is needed. No existing comments are removed.
                 break;
             case 'headers':
-                // Only the enable switch is needed. HSTS is intentionally excluded.
+                $headers = isset( $raw['headers'] ) && is_array( $raw['headers'] ) ? $raw['headers'] : array();
+                $settings['headers'] = array(
+                    'frame_protection' => ! empty( $headers['frame_protection'] ),
+                    'permissions_policy' => ! empty( $headers['permissions_policy'] ),
+                );
                 break;
         }
         return $settings;
