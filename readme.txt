@@ -2,7 +2,7 @@
 Tags: bricks, dynamic-content, login, admin, comments
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ Site Toolkit for Bricks is a modular set of tools for building and maintaining c
 * Separate confirmation-based bulk actions to permanently delete spam or all comments.
 * Limit how many post revisions WordPress keeps.
 * Optionally send X-Content-Type-Options and Referrer-Policy on WordPress-generated frontend responses. Server-level configuration is needed for static assets and full-page caches.
+* Opt-in frame protection and browser feature restrictions; check integrations before enabling these options.
 
 Features can be switched on or off independently. No separate ACF plugin is required.
 
@@ -67,6 +68,10 @@ This edition gets updates exclusively from the public GitHub repository https://
 The Release ZIP must contain exactly one root directory called `site-toolkit-for-bricks`, with the main plugin file inside it. Don't attach the auto-generated GitHub source ZIP to updates. The updater intentionally refuses a release without the correctly named installable ZIP.
 
 == Changelog ==
+
+= 1.4.5 =
+* Added optional X-Frame-Options and CSP frame-ancestors protection, and an optional Permissions-Policy for camera, microphone and geolocation.
+* Both new options are disabled by default, including on sites that already use the basic headers module.
 
 = 1.4.4 =
 * Added an opt-in module for basic security headers on WordPress-generated frontend responses. HSTS and CSP remain outside the module.
