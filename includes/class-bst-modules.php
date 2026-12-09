@@ -32,6 +32,17 @@ final class BST_Modules {
     public static function security_headers( $headers ) {
         $headers['X-Content-Type-Options'] = 'nosniff';
         $headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+        $settings = BST_Settings::get();
+        if ( ! empty( $settings['headers']['frame_protection'] ) ) {
+            $headers['X-Frame-Options'] = 'SAMEORIGIN';
+            // Preserve any existing CSP directives from other plugins or the theme.
+            if ( empty( $headers['Content-Security-Policy'] ) ) {
+                $headers['Content-Security-Policy'] = "frame-ancestors 'self'";
+            }
+        }
+        if ( ! empty( $settings['headers']['permissions_policy'] ) ) {
+            $headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()';
+        }
         return $headers;
     }
 
