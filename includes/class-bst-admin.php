@@ -204,7 +204,7 @@ final class BST_Admin {
                     case 'comments': self::section_comments(); break;
                     case 'revisions': self::section_revisions( $settings ); break;
                     case 'media': self::section_media( $settings ); break;
-                    case 'headers': self::section_headers(); break;
+                    case 'headers': self::section_headers( $settings ); break;
                 }
                 ?>
                 <div class="bst-savebar"><span><span class="dashicons dashicons-saved"></span> Změny se projeví po uložení.</span><?php submit_button( 'Uložit nastavení', 'primary bst-submit', 'submit', false ); ?></div>
@@ -387,12 +387,16 @@ final class BST_Admin {
         <?php
     }
 
-    private static function section_headers() {
+    private static function section_headers( $settings ) {
         ?>
         <section class="bst-card">
           <div class="bst-card-title"><h3>Základní bezpečnostní hlavičky</h3><p>Po zapnutí se k odpovědím generovaným WordPressem přidají následující hlavičky:</p></div>
           <p><code>X-Content-Type-Options: nosniff</code><br><code>Referrer-Policy: strict-origin-when-cross-origin</code></p>
-          <div class="bst-alert"><span class="dashicons dashicons-info"></span><p>Statické soubory, odpovědi serveru mimo WordPress a stránky vydané přímo z cache nemusí tyto hlavičky obsahovat. Pro pokrytí celého webu je nastavte také na serveru. HSTS ani Content-Security-Policy tento modul nenastavuje.</p></div>
+          <label class="bst-checkbox-line"><input type="checkbox" name="bst[headers][frame_protection]" value="1" <?php checked( ! empty( $settings['headers']['frame_protection'] ) ); ?>> <span>Omezit vložení webu do cizích stránek</span></label>
+          <p>Zapne <code>X-Frame-Options: SAMEORIGIN</code> a <code>Content-Security-Policy: frame-ancestors 'self'</code>, pokud web zatím nemá vlastní CSP. Nezapínejte, pokud má být web zobrazován v iframe na jiné doméně (například v externím rezervačním systému).</p>
+          <label class="bst-checkbox-line"><input type="checkbox" name="bst[headers][permissions_policy]" value="1" <?php checked( ! empty( $settings['headers']['permissions_policy'] ) ); ?>> <span>Zakázat přístup ke kameře, mikrofonu a poloze</span></label>
+          <p>Zapne <code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code>. Nezapínejte, pokud web tyto funkce používá, včetně skriptů vložených třetí stranou.</p>
+          <div class="bst-alert"><span class="dashicons dashicons-info"></span><p>Statické soubory, odpovědi serveru mimo WordPress a stránky vydané přímo z cache nemusí tyto hlavičky obsahovat. Pro pokrytí celého webu je nastavte také na serveru. HSTS a plná politika CSP vyžadují nastavení pro konkrétní web. Samotné zapnutí voleb nezaručí hodnocení A.</p></div>
         </section>
         <?php
     }
