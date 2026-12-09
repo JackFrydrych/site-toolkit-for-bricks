@@ -50,4 +50,4 @@ jobs:
           gh release create "$TAG" site-toolkit-for-bricks.zip \
             --target "$GITHUB_SHA" \
             --title "Site Toolkit for Bricks ${{ steps.version.outputs.version }}" \
-            --notes "Adds an optional module for X-Content-Type-Options and Referrer-Policy on WordPress-generated responses. Disabled by default; HSTS and CSP are not included."
+            --notes "Adds optional frame protection (X-Frame-Options and CSP frame-ancestors) and optional Permissions-Policy for camera, microphone and geolocation. Both new options are off by default. Check third-party integrations before enabling."
